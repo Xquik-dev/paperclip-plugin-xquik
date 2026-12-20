@@ -103,7 +103,7 @@ Paperclip resolves the API key at call time & sends the `x-api-key` header.
 
 ### What X (Twitter) data can Paperclip agents read?
 
-Agents can run tweet search, lookup tweets, read user timelines, and read Twitter trends.
+Agents can run tweet search, look up tweets, read timelines & Twitter trends.
 All 6 tools are read-only for safe X (Twitter) bot and automation workflows.
 
 ### Do I need an X (Twitter) developer account?

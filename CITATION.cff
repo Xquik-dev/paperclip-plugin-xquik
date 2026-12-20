@@ -4,8 +4,8 @@ title: Xquik Paperclip Twitter plugin
 type: software
 abstract: >-
   Paperclip X (Twitter) plugin for AI agents by Xquik.
-  Read tweet search, tweet lookup, profiles, timelines & Twitter trends.
-  Built for read-only X (Twitter) bot and automation workflows.
+  Agents get tweet search, tweet lookup, profiles, timelines & Twitter trends.
+  Built for read-only X (Twitter) bot & Twitter automation workflows.
 authors:
   - name: Xquik
     website: https://xquik.com
