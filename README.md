@@ -1,4 +1,4 @@
-# Paperclip AI plugin for tweet search & X (Twitter) data
+# Paperclip AI Plugin for Tweet Search & X (Twitter) Data
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -8,8 +8,7 @@ This Paperclip plugin calls the Xquik API.
 Use this Paperclip tweet search plugin by Xquik in your AI agents.
 Its 6 read-only tools also read profiles, timelines & regional trends.
 
-Xquik is the world's fastest and cheapest X (Twitter) scraper service.
-It returns the most complete X (Twitter) data.
+Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
@@ -104,7 +103,7 @@ Paperclip resolves the API key at call time & sends the `x-api-key` header.
 
 ### What X (Twitter) data can Paperclip agents read?
 
-Agents can run tweet search, lookup tweets, read user timelines, and check Twitter trends.
+Agents can run tweet search, lookup tweets, read user timelines, and read Twitter trends.
 All 6 tools are read-only for safe X (Twitter) bot and automation workflows.
 
 ### Do I need an X (Twitter) developer account?
