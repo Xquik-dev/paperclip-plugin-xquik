@@ -1,7 +1,7 @@
 {
   "name": "@xquik/paperclip-plugin-xquik",
   "version": "0.2.1",
-  "description": "Paperclip plugin for Twitter search, tweet lookup, profiles, timelines & X trends. Not affiliated with X Corp.",
+  "description": "Paperclip plugin for X (Twitter) tweet search, profiles, timelines & Twitter trends. Not affiliated with X Corp.",
   "type": "module",
   "license": "MIT",
   "author": "Xquik",
@@ -23,8 +23,13 @@
     "paperclip-x-plugin",
     "xquik",
     "twitter-search",
+    "tweet-search",
+    "twitter-trends",
+    "x-trends",
     "twitter-api",
     "x-api",
+    "twitter-api-alternative",
+    "x-api-alternative",
     "agent-api"
   ],
   "packageManager": "pnpm@12.11.2",
