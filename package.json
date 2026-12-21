@@ -29,6 +29,13 @@
     "twitter-api",
     "x-api",
     "x-api-alternative",
+    "twitter-api-alternative",
+    "twitter-timeline",
+    "twitter-profiles",
+    "tweet-lookup",
+    "twitter-user-search",
+    "twitter-data",
+    "ai-agents",
     "agent-api"
   ],
   "packageManager": "pnpm@12.11.2",

@@ -3,10 +3,11 @@
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This Paperclip plugin calls the Xquik API.
+This Paperclip Twitter plugin calls the Xquik API.
 
-Use this Paperclip tweet search plugin by Xquik in your AI agents.
-Its 6 read-only tools also read profiles, timelines & regional trends.
+Use this Paperclip tweet search plugin to give AI agents live Twitter data.
+Its 6 read-only tools run Twitter search, tweet lookup & Twitter user search.
+Agents also read Twitter profiles, a Twitter timeline & Twitter trends for Twitter automation.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -35,15 +36,17 @@ paperclipai plugin install @xquik/paperclip-plugin-xquik --version 0.2.1
 
 ## Add your Xquik API key
 
-1. Copy a key from [your Xquik account](https://dashboard.xquik.com/en/account?tab=api-keys).
+Public reads need no X API key or Twitter API key from X Corp.
+
+1. Copy a key from [your Xquik account](https://dashboard.xquik.com/en/api-keys).
 2. Create a Paperclip secret that holds the key.
 3. Go to **Settings**, then **Plugins**, then **Xquik**.
 4. Set **Xquik API key secret** on the **Configuration** tab, then save.
 
-## Run an X (Twitter) bot & automation in Paperclip
+## Run a Twitter bot & Twitter automation in Paperclip
 
-An agent calls `xquik.search_tweets` with this input.
-It reads the newest posts that match an X (Twitter) search.
+An agent calls `xquik.search_tweets` to search Twitter with Twitter search operators.
+It runs Twitter advanced search & returns the newest matching posts.
 
 ```json
 { "q": "paperclip ai -filter:replies", "queryType": "Latest", "limit": 20 }
@@ -71,15 +74,15 @@ Checked on 2026-12-14. See each number with its date & source on [xquik.com/en/b
 
 | Agent task | Paperclip tool | Result |
 | --- | --- | --- |
-| Search tweets | `xquik.search_tweets` | Run an X (Twitter) search with query operators. |
-| Read 1 tweet | `xquik.lookup_tweet` | Get a tweet by ID. |
-| Find X (Twitter) users | `xquik.search_users` | Search by name or username. |
-| Read a profile | `xquik.get_user` | Get public profile data. |
-| Read profile tweets | `xquik.get_user_tweets` | List recent posts from 1 user. |
-| Read regional trends | `xquik.get_trends` | Get trends by WOEID, country or location. |
+| Search tweets | `xquik.search_tweets` | Run Twitter search with query operators. |
+| Read 1 tweet | `xquik.lookup_tweet` | Run a tweet lookup by post ID. |
+| Search Twitter users | `xquik.search_users` | Search Twitter users by name or username. |
+| Read a profile | `xquik.get_user` | Get public X (Twitter) profile data. |
+| Read a user timeline | `xquik.get_user_tweets` | List recent posts from 1 user. |
+| Read Twitter trends | `xquik.get_trends` | Read X trends & Twitter trending topics by WOEID, country or location. |
 
 This plugin doesn't export followers or publish posts.
-Use the [Xquik API](https://docs.xquik.com/api-reference/overview) for those tasks.
+Use the [Xquik API](https://docs.xquik.com/api-reference/overview) & Twitter scraper API for follower exports or posting.
 
 ## Tool parameters
 
@@ -88,7 +91,7 @@ Use the [Xquik API](https://docs.xquik.com/api-reference/overview) for those tas
 - `country` takes a name or a 2-letter code, such as `Turkey` or `TR`.
 - `location` takes a town or country name, such as `Istanbul`.
 - `woeid` wins over `country` & `location`.
-- Trends are worldwide when you name no region.
+- See what is trending on Twitter worldwide when you name no region.
 
 ## Configuration
 
@@ -101,20 +104,27 @@ Paperclip resolves the API key at call time & sends the `x-api-key` header.
 
 ## Questions
 
-### What X (Twitter) data can Paperclip agents read?
+### What X (Twitter) data can AI agents read?
 
-Agents can run tweet search, look up tweets, read timelines & Twitter trends.
-All 6 tools are read-only for safe X (Twitter) bot and automation workflows.
+AI agents run tweet search, tweet lookup, profile reads, timelines & Twitter trends.
+All 6 tools are read-only for safe X bot & Twitter bot workflows.
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key.
-Private reads & account actions need a connected X (Twitter) account.
+No. Run Twitter search without account credentials using 1 Xquik API key.
+This plugin runs public reads only.
+You need no X developer account or Twitter developer account.
+X account actions like posting & bookmarking need a connected X account.
 
 ### Is this the official X (Twitter) API?
 
-No. Xquik runs its own REST API.
-This plugin calls that API, not the official X (Twitter) API.
+No. Xquik runs an independent [X API alternative](https://docs.xquik.com/alternatives/x-api) & Twitter API alternative.
+This plugin calls Xquik's Twitter data API, not the official Twitter API.
+
+### How does Xquik X (Twitter) API pricing work?
+
+Xquik charges only for delivered, unique, filter-matching results.
+See [X API pricing & Twitter API pricing](https://docs.xquik.com/guides/billing) for current plans & live prices.
 
 ## More Xquik tools
 
