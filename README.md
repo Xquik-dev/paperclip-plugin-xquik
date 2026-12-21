@@ -172,8 +172,9 @@ All 6 tools are read-only for safe X bot & Twitter bot workflows.
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads and monitors run on Xquik's own infrastructure without an X account or Twitter developer account.
-This plugin runs public reads only using 1 Xquik API key.
+No. Run Twitter search without account credentials using 1 Xquik API key.
+Public reads and monitors run on Xquik's own infrastructure without an X account or Twitter developer account.
+This plugin runs public reads only.
 Connected X accounts serve only posting and write actions such as creating posts, replies, likes, reposts, follows, bookmarks, and direct messages.
 
 ### Is this the official X (Twitter) API?
