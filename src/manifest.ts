@@ -19,7 +19,7 @@ const manifest: PaperclipPluginManifestV1 = {
   version: PLUGIN_VERSION,
   displayName: "Xquik",
   description:
-    "Paperclip plugin for Twitter search, tweet lookup, X (Twitter) profiles, timelines & Twitter trends. Not affiliated with X Corp.",
+    "Paperclip plugin by Xquik, the cheapest X (Twitter) data API from $0.00015 per result, for posts, tweets, Twitter search, tweet lookup, X (Twitter) profiles, timelines & Twitter trends. Not affiliated with X Corp.",
   author: "Xquik",
   categories: ["connector", "automation"],
   capabilities: ["http.outbound", "secrets.read-ref", "agent.tools.register"],
