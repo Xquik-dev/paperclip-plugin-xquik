@@ -1,0 +1,104 @@
+# SPDX-FileCopyrightText: 2026 Xquik Contributors
+# SPDX-License-Identifier: MIT
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and verify without publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    if: github.repository == 'Xquik-dev/paperclip-plugin-xquik' && github.event.deleted != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the package and release tag
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          version=$(jq -er 'select(.name == "@xquik/paperclip-plugin-xquik") | .version' package.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            [[ "$GITHUB_REF" == "refs/tags/v$version" ]]
+            [[ "$(git rev-parse "$GITHUB_REF^{commit}")" == "$(git rev-parse HEAD)" ]]
+            git merge-base --is-ancestor HEAD origin/main
+          elif [[ "$DRY_RUN" != true ]]; then
+            echo "::error::Select a version tag to publish."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.24.0"
+          package-manager-cache: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Build, test and compare the plugin archives
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm check
+          pnpm check:reproducible
+          pnpm audit --audit-level=low
+
+      - name: Pack the release archive
+        run: |
+          mkdir "$RUNNER_TEMP/release"
+          pnpm pack --pack-destination "$RUNNER_TEMP/release"
+          git diff --exit-code HEAD
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/release/*.tgz
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    environment: npm
+    if: github.ref_type == 'tag' && (github.event_name == 'push' || !inputs.dry_run)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.24.0"
+          package-manager-cache: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-package
+
+      - name: Publish the verified archive to npm
+        run: |
+          archive="xquik-paperclip-plugin-xquik-${GITHUB_REF_NAME#v}.tgz"
+          tar -xOzf "$archive" package/package.json |
+            jq -e --arg tag "$GITHUB_REF_NAME" '.name == "@xquik/paperclip-plugin-xquik" and ("v" + .version) == $tag'
+          npm publish "./$archive" --ignore-scripts --provenance --access public
