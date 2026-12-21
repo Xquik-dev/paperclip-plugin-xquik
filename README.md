@@ -113,7 +113,7 @@ Create a hosted checkout after explicit confirmation with a cryptographically ra
 
 ```sh
 idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
-response=$(curl -sS -X POST https://xquik.com/api/v1/guest-wallets \
+response=$(curl -fsS -X POST https://xquik.com/api/v1/guest-wallets \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $idempotency_key" \
   -d '{"amount_minor": 1000, "currency": "usd"}')
@@ -138,6 +138,21 @@ Use a Guest Wallet or an Xquik API key for search and timeline reads.
 Connect MCP clients to Xquik's remote MCP server at `https://xquik.com/mcp` over Streamable HTTP using OAuth 2.1 or an Xquik API key.
 Code Mode exposes 4 tools (`docs`, `search`, `execute`, and `whoami`) for route discovery and execution.
 Read the [MCP guide](https://docs.xquik.com/mcp/overview) for client configs and setup steps.
+
+## Create a support ticket
+
+AI agents can open an Xquik Support ticket through REST or MCP with a full-access Xquik API key.
+Use `POST https://xquik.com/api/v1/support/tickets` for REST, or connect `https://xquik.com/mcp` for MCP.
+
+1. Send `POST /api/v1/support/tickets` with JSON fields `subject` and `body`.
+2. Pass a random UUID v4 in the `Idempotency-Key` header for retries.
+3. Save the ticket's `publicId` as `{id}`, or `public_id` in MCP.
+4. Check status and replies with `GET /api/v1/support/tickets/{id}`.
+5. Add details with `POST /api/v1/support/tickets/{id}/messages` and a JSON `body` field.
+
+Keep `subject` between 1 and 500 characters, and keep `body` between 1 and 10,000 characters.
+Include the goal, expected result, endpoint name, sanitized inputs, HTTP status, error code, and `x-request-id` header.
+Remove API keys, credentials, cookies, and private data before you send a report.
 
 ## X (Twitter) API pricing
 

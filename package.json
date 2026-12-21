@@ -1,7 +1,7 @@
 {
   "name": "@xquik/paperclip-plugin-xquik",
   "version": "0.2.1",
-  "description": "Paperclip plugin for Twitter search, tweet lookup, X (Twitter) profiles, timelines & Twitter trends. Not affiliated with X Corp.",
+  "description": "Paperclip plugin by Xquik, the cheapest X (Twitter) data API from $0.00015 per result, for posts, tweets, Twitter search, tweet lookup, X (Twitter) profiles, timelines & Twitter trends. Not affiliated with X Corp.",
   "type": "module",
   "license": "MIT",
   "author": "Xquik",
