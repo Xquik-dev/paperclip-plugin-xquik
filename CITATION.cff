@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: If you use Xquik Paperclip Twitter plugin, cite it using this metadata.
-title: Xquik Paperclip Twitter plugin
+message: If you use Xquik Paperclip X (Twitter) plugin, cite it using this metadata.
+title: Xquik Paperclip X (Twitter) Plugin & Data API
 type: software
 abstract: >-
-  Paperclip X (Twitter) plugin for AI agents by Xquik.
-  Agents get tweet search, tweet lookup, profiles, timelines & Twitter trends.
-  Built for read-only X (Twitter) bot & Twitter automation workflows.
+  Paperclip X (Twitter) plugin & X (Twitter) data API client for AI agents by
+  Xquik. Agents get tweet search, tweet lookup, profiles, timelines & Twitter
+  trends for read-only Twitter automation workflows.
 authors:
   - name: Xquik
     website: https://xquik.com
@@ -22,5 +22,6 @@ keywords:
   - Twitter automation
   - Twitter API
   - X API
+  - X (Twitter) data API
   - X (Twitter) data
   - AI agents
