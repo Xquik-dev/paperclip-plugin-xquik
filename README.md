@@ -1,6 +1,7 @@
 # Paperclip AI Plugin for Tweet Search & X (Twitter) Data
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This Paperclip plugin calls the Xquik API.
 
@@ -99,6 +100,11 @@ Use the [Xquik API](https://docs.xquik.com/api-reference/overview) for those tas
 Paperclip resolves the API key at call time & sends the `x-api-key` header.
 
 ## Questions
+
+### What X (Twitter) data can Paperclip agents read?
+
+Agents can run tweet search, look up tweets, read timelines & Twitter trends.
+All 6 tools are read-only for safe X (Twitter) bot and automation workflows.
 
 ### Do I need an X (Twitter) developer account?
 
