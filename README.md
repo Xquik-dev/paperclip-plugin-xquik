@@ -8,7 +8,7 @@ This Paperclip Twitter plugin calls the Xquik X (Twitter) data API.
 Use this Paperclip tweet search plugin to give AI agents live Twitter data.
 Its 6 read-only tools run Twitter search, tweet lookup & Twitter user search.
 Agents also read Twitter profiles, a Twitter timeline & Twitter trends for Twitter automation.
-Pay-as-you-go reads cost $0.00015 per result.
+Pay-as-you-go reads cost USD 0.00015 per result, or USD 0.15 per 1,000 results.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -105,10 +105,63 @@ Paperclip resolves the API key at call time & sends the `x-api-key` header.
 
 ## Accountless access & remote MCP
 
-Need accountless REST access outside Paperclip?
-Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) start at $10 with no signup, at $0.00015 per result.
+### Prepaid Guest Wallets
+
+Need accountless REST access outside Paperclip for tweet search, user search, timelines, or follower reads?
+Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) start at USD 10 and go up to USD 250 with no Xquik signup, at USD 0.00015 per result.
+Create a hosted checkout after explicit confirmation with a cryptographically random UUID v4 `Idempotency-Key` from `uuidgen`.
+
+```sh
+idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
+response=$(curl -sS -X POST https://xquik.com/api/v1/guest-wallets \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $idempotency_key" \
+  -d '{"amount_minor": 1000, "currency": "usd"}')
+api_key=$(jq -r '.api_key' <<<"$response")
+checkout_url=$(jq -r '.checkout_url' <<<"$response")
+```
+
+Store `api_key` and `Idempotency-Key` as secrets, never in logs or shared configs.
+Share only `checkout_url` to complete payment, then poll `GET https://xquik.com/api/v1/guest-wallets/status` with `Authorization: Bearer $api_key` until `usable` is `true`.
+Once active, pass `Authorization: Bearer $api_key` to call `GET https://xquik.com/api/v1/x/tweets/search` and other eligible paid-read routes.
+Guest wallets cover eligible paid-read routes only and exclude writes, monitors, webhooks, extractions, and account management.
+
+### Direct MPP HTTP 402 reads
+
 For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
-For MCP clients, connect `https://xquik.com/mcp` per the [MCP guide](https://docs.xquik.com/mcp/overview).
+Direct MPP HTTP 402 covers only the 21 fixed-price `x-payment-info` GET routes in Xquik's OpenAPI spec, such as `GET /api/v1/x/tweets/{id}`, `GET /api/v1/x/users/{id}`, `GET /api/v1/x/followers/check`, `GET /api/v1/trends`, `GET /api/v1/x/trends`, and `GET /api/v1/x/articles/{tweetId}` (USD 0.00075 per article, and USD 0.00015 on the other 20 routes).
+Direct MPP does not cover tweet search, user search, or timelines.
+Use a Guest Wallet or an Xquik API key for search and timeline reads.
+
+### Remote Twitter MCP & X MCP
+
+Connect MCP clients to Xquik's remote MCP server at `https://xquik.com/mcp` over Streamable HTTP using OAuth 2.1 or an Xquik API key.
+Code Mode exposes 4 tools (`docs`, `search`, `execute`, and `whoami`) for route discovery and execution.
+Read the [MCP guide](https://docs.xquik.com/mcp/overview) for client configs and setup steps.
+
+## X (Twitter) API pricing
+
+Xquik is the cheapest X (Twitter) data API and scraper service.
+Xquik charges only for delivered, unique, filter-matching results.
+Empty filtered searches, invalid inputs, and failed calls cost 0 credits.
+Xquik and marketplace listings carry no free tier.
+
+| Plan or operation | Price or credit cost | Effective rate | Notes |
+| --- | --- | --- | --- |
+| Pay-as-you-go (PAYG) top-up | USD 10 for 66,666 credits | USD 0.00015 per credit, or USD 0.15 per 1,000 | Credits never expire. |
+| Starter plan | USD 20 a month for 140,000 credits | USD 0.143 per 1,000 | Saves 4% versus PAYG. Unused credits carry over. |
+| Pro plan | USD 99 a month for 770,000 credits | USD 0.129 per 1,000 | Saves 14% versus PAYG. Unused credits carry over. |
+| Business plan | USD 199 a month for 1.67M credits | USD 0.119 per 1,000 | Saves 20% versus PAYG. Unused credits carry over. |
+| Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. Articles cost 5 credits. AI post analysis costs 2. |
+| Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, deletes, and direct messages. |
+| Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |
+| Active 1-second monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhook deliveries included. |
+| Empty, failed, or filtered calls | 0 credits | USD 0 | Bad input, empty searches, and retries cost zero. |
+
+Migrating from TwitterAPI.io?
+TwitterAPI.io permanently shut down on 2026-12-19 (`410 service_discontinued`).
+Xquik is the fastest drop-in replacement with the same `x-api-key` header and `next_cursor` pagination at USD 0.00015 per delivered result and 0 credits on empty calls.
+Follow the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io).
 
 ## Questions
 
@@ -120,9 +173,9 @@ All 6 tools are read-only for safe X bot & Twitter bot workflows.
 ### Do I need an X (Twitter) developer account?
 
 No. Run Twitter search without account credentials using 1 Xquik API key.
+Public reads and monitors run on Xquik's own infrastructure without an X account or Twitter developer account.
 This plugin runs public reads only.
-You need no X developer account or Twitter developer account.
-X account actions like posting & bookmarking need a connected X account.
+Connected X accounts serve only posting and write actions such as creating posts, replies, likes, reposts, follows, bookmarks, and direct messages.
 
 ### Is this the official X (Twitter) API?
 
@@ -132,8 +185,9 @@ This plugin calls Xquik's Twitter data API, not the official Twitter API.
 ### How does Xquik X (Twitter) API pricing work?
 
 Xquik charges only for delivered, unique, filter-matching results.
-Pay-as-you-go reads cost $0.00015 per result with a $10 minimum top-up.
-Monthly plans start at $20, with up to 20% volume discounts.
+Pay-as-you-go reads cost USD 0.00015 per result, or USD 0.15 per 1,000, from a USD 10 top-up for 66,666 credits.
+Monthly plans are Starter at USD 20 for 140,000 credits, Pro at USD 99 for 770,000 credits, and Business at USD 199 for 1.67M credits.
+Unused plan credits carry over every billing period, and empty, failed, or filtered calls cost 0 credits.
 See [X API pricing & Twitter API pricing](https://docs.xquik.com/guides/billing) or [billing](https://dashboard.xquik.com/en/billing) for current plans & live prices.
 
 ## More Xquik tools
