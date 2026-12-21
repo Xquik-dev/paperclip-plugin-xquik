@@ -3,11 +3,12 @@
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This Paperclip Twitter plugin calls the Xquik API.
+This Paperclip Twitter plugin calls the Xquik X (Twitter) data API.
 
 Use this Paperclip tweet search plugin to give AI agents live Twitter data.
 Its 6 read-only tools run Twitter search, tweet lookup & Twitter user search.
 Agents also read Twitter profiles, a Twitter timeline & Twitter trends for Twitter automation.
+Pay-as-you-go reads cost $0.00015 per result.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -38,7 +39,7 @@ paperclipai plugin install @xquik/paperclip-plugin-xquik --version 0.2.1
 
 Public reads need no X API key or Twitter API key from X Corp.
 
-1. Copy a key from [your Xquik account](https://dashboard.xquik.com/en/api-keys).
+1. Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup) and copy a key from [your Xquik account](https://dashboard.xquik.com/en/api-keys).
 2. Create a Paperclip secret that holds the key.
 3. Go to **Settings**, then **Plugins**, then **Xquik**.
 4. Set **Xquik API key secret** on the **Configuration** tab, then save.
@@ -102,6 +103,13 @@ Use the [Xquik API](https://docs.xquik.com/api-reference/overview) & Twitter scr
 
 Paperclip resolves the API key at call time & sends the `x-api-key` header.
 
+## Accountless access & remote MCP
+
+Need accountless REST access outside Paperclip?
+Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) start at $10 with no signup, at $0.00015 per result.
+For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
+For MCP clients, connect `https://xquik.com/mcp` per the [MCP guide](https://docs.xquik.com/mcp/overview).
+
 ## Questions
 
 ### What X (Twitter) data can AI agents read?
@@ -124,7 +132,9 @@ This plugin calls Xquik's Twitter data API, not the official Twitter API.
 ### How does Xquik X (Twitter) API pricing work?
 
 Xquik charges only for delivered, unique, filter-matching results.
-See [X API pricing & Twitter API pricing](https://docs.xquik.com/guides/billing) for current plans & live prices.
+Pay-as-you-go reads cost $0.00015 per result with a $10 minimum top-up.
+Monthly plans start at $20, with up to 20% volume discounts.
+See [X API pricing & Twitter API pricing](https://docs.xquik.com/guides/billing) or [billing](https://dashboard.xquik.com/en/billing) for current plans & live prices.
 
 ## More Xquik tools
 
@@ -137,6 +147,7 @@ See [X API pricing & Twitter API pricing](https://docs.xquik.com/guides/billing)
 - X (Twitter) integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase) & [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik).
 - X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode) & [Raycast](https://github.com/Xquik-dev/xquik-raycast).
 - [Xquik X (Twitter) API & scraper](https://xquik.com) and the [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview).
+- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
 ## Help & contributing
 

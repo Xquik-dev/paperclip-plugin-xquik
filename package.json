@@ -35,6 +35,12 @@
     "tweet-lookup",
     "twitter-user-search",
     "twitter-data",
+    "twitter-data-api",
+    "x-data-api",
+    "pay-per-use",
+    "guest-wallets",
+    "mpp",
+    "mcp",
     "ai-agents",
     "agent-api"
   ],
