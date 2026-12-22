@@ -98,6 +98,7 @@ Use the [Xquik API](https://docs.xquik.com/api-reference/overview) and Twitter s
 - `country` takes a name or a 2-letter code, such as `Turkey` or `TR`.
 - `location` takes a town or country name, such as `Istanbul`.
 - `woeid` wins over `country` and `location`, and omitting all three returns worldwide Twitter trends.
+- See what is trending on Twitter worldwide when you name no region.
 
 Paginated tools return `has_next_page` and `next_cursor`.
 Pass `next_cursor` back as `cursor` to read the next page.
@@ -197,7 +198,7 @@ Replace retired TwitterAPI.io tool calls in Paperclip agents with these 6 read-o
 | Discontinued TwitterAPI.io route | Paperclip tool | Xquik route |
 | --- | --- | --- |
 | `GET /twitter/tweet/advanced_search` | `xquik.search_tweets` | `GET /api/v1/x/tweets/search` |
-| `GET /twitter/tweets` | `xquik.lookup_tweet` | `GET /api/v1/x/tweets/{id}` |
+| `GET /twitter/tweets` | `xquik.lookup_tweet` (1 post per call) | `GET /api/v1/x/tweets/{id}` |
 | `GET /twitter/user/search` | `xquik.search_users` | `GET /api/v1/x/users/search` |
 | `GET /twitter/user/info` | `xquik.get_user` | `GET /api/v1/x/users/{id}` |
 | `GET /twitter/user/last_tweets` | `xquik.get_user_tweets` | `GET /api/v1/x/users/{id}/tweets` |
