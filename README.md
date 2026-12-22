@@ -7,7 +7,7 @@ This Paperclip Twitter plugin calls the [Xquik X (Twitter) data API](https://xqu
 
 Use this Paperclip tweet search plugin to give AI agents live X (Twitter) data.
 Its 6 read-only tools run Twitter search, tweet lookup, and Twitter user search.
-Agents also read Twitter profiles, public Twitter timelines, and Twitter trends for Twitter automation.
+Agents also read Twitter profiles, a Twitter timeline, and Twitter trends for Twitter automation.
 Pay-as-you-go reads cost USD 0.00015 per result, or USD 0.15 per 1,000 results.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
