@@ -1,18 +1,20 @@
-# Paperclip AI Plugin for Tweet Search & X (Twitter) Data
+# Paperclip AI plugin for tweet search and X (Twitter) data
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This Paperclip Twitter plugin calls the Xquik X (Twitter) data API.
+This Paperclip Twitter plugin calls the [Xquik X (Twitter) data API](https://xquik.com), documented at [docs.xquik.com](https://docs.xquik.com).
 
-Use this Paperclip tweet search plugin to give AI agents live Twitter data.
-Its 6 read-only tools run Twitter search, tweet lookup & Twitter user search.
-Agents also read Twitter profiles, a Twitter timeline & Twitter trends for Twitter automation.
+Use this Paperclip tweet search plugin to give AI agents live X (Twitter) data.
+Its 6 read-only tools run Twitter search, tweet lookup, and Twitter user search.
+Agents also read Twitter profiles, a Twitter timeline, and Twitter trends for Twitter automation.
 Pay-as-you-go reads cost USD 0.00015 per result, or USD 0.15 per 1,000 results.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
+Public reads and search run on Xquik's own infrastructure without an X account or X (Twitter) developer account.
+Connected X accounts serve only posting and write actions.
 Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
@@ -37,27 +39,27 @@ paperclipai plugin install @xquik/paperclip-plugin-xquik --version 0.2.1
 
 ## Add your Xquik API key
 
-Public reads need no X API key or Twitter API key from X Corp.
+Public reads run on Xquik's own infrastructure and need no X API key or Twitter API key from X Corp.
 
 1. Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup) and copy a key from [your Xquik account](https://dashboard.xquik.com/en/api-keys).
 2. Create a Paperclip secret that holds the key.
 3. Go to **Settings**, then **Plugins**, then **Xquik**.
 4. Set **Xquik API key secret** on the **Configuration** tab, then save.
 
-## Run a Twitter bot & Twitter automation in Paperclip
+## Run a Twitter bot and Twitter automation in Paperclip
 
-An agent calls `xquik.search_tweets` to search Twitter with Twitter search operators.
-It runs Twitter advanced search & returns the newest matching posts.
+An agent calls `xquik.search_tweets` to search tweets and posts with Twitter search operators.
+It runs Twitter advanced search, supports Twitter search by date with `sinceTime` and `untilTime`, and returns matching posts.
 
 ```json
 { "q": "paperclip ai -filter:replies", "queryType": "Latest", "limit": 20 }
 ```
 
-Next, read the [tool table](#tools), the [tool parameters](#tool-parameters) or the [Paperclip plugin docs](https://docs.paperclip.ing/administration/plugins/).
+Next, read the [tool table](#tools), the [tool parameters](#tool-parameters), or the [Paperclip plugin docs](https://docs.paperclip.ing/administration/plugins/).
 
 <!-- trust:start -->
 
-## Benchmarks & usage
+## Benchmarks and usage
 
 [![@xquik/paperclip-plugin-xquik downloads on npm](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Fnpm-xquik-paperclip-plugin-xquik.json)](https://www.npmjs.com/package/@xquik/paperclip-plugin-xquik)
 [![X (Twitter) API p99 server read time](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Frest-p99.json)](https://xquik.com/en/benchmarks#speed)
@@ -67,43 +69,50 @@ Next, read the [tool table](#tools), the [tool parameters](#tool-parameters) or 
 - 24.2 s p99 REST server read time over 7 days, failures included ([source](https://xquik.com/en/benchmarks#speed)) <!-- trust:rest-p99 24197 -->
 - This repo meets the OpenSSF Best Practices passing criteria ([source](https://www.bestpractices.dev/projects/13727)) <!-- trust:openssf-paperclip-plugin-xquik 1 -->
 
-Checked on 2026-12-21. See each number with its date & source on [xquik.com/en/benchmarks](https://xquik.com/en/benchmarks) or as [JSON](https://xquik.com/trust.json).
+Checked on 2026-12-21. See each number with its date and source on [xquik.com/en/benchmarks](https://xquik.com/en/benchmarks) or as [JSON](https://xquik.com/trust.json).
 
 <!-- trust:end -->
 
 ## Tools
 
-| Agent task | Paperclip tool | Result |
-| --- | --- | --- |
-| Search tweets | `xquik.search_tweets` | Run Twitter search with query operators. |
-| Read 1 tweet | `xquik.lookup_tweet` | Run a tweet lookup by post ID. |
-| Search Twitter users | `xquik.search_users` | Search Twitter users by name or username. |
-| Read a profile | `xquik.get_user` | Get public X (Twitter) profile data. |
-| Read a user timeline | `xquik.get_user_tweets` | List recent posts from 1 user. |
-| Read Twitter trends | `xquik.get_trends` | Read X trends & Twitter trending topics by WOEID, country or location. |
+| Agent task | Paperclip tool | Xquik endpoint | Result |
+| --- | --- | --- | --- |
+| Search tweets and posts | `xquik.search_tweets` | `GET /api/v1/x/tweets/search` | Run Twitter search with query operators and date bounds. |
+| Read 1 tweet | `xquik.lookup_tweet` | `GET /api/v1/x/tweets/{id}` | Run a tweet lookup by post ID. |
+| Search Twitter users | `xquik.search_users` | `GET /api/v1/x/users/search` | Search Twitter users by name or username. |
+| Read a profile | `xquik.get_user` | `GET /api/v1/x/users/{id}` | Get public X (Twitter) profile data. |
+| Read a user timeline | `xquik.get_user_tweets` | `GET /api/v1/x/users/{id}/tweets` | List recent posts from 1 user. |
+| Read Twitter trends | `xquik.get_trends` | `GET /api/v1/x/trends` | Read X trends and Twitter trending topics by WOEID, country, or location. |
 
-This plugin doesn't export followers or publish posts.
-Use the [Xquik API](https://docs.xquik.com/api-reference/overview) & Twitter scraper API for follower exports or posting.
+This plugin does not export followers or publish posts.
+Use the [Xquik API](https://docs.xquik.com/api-reference/overview) and Twitter scraper API for follower exports, 1-second monitors, or connected-account posting.
 
 ## Tool parameters
 
-- `xquik.search_tweets` takes `limit` from 1 to 10,000.
-- `xquik.get_trends` reads a region from `woeid`, `country` or `location`.
+- `xquik.search_tweets` accepts `q` (required), `queryType` (`"Latest"` or `"Top"`, default `"Latest"`), `limit` from 1 to 10,000, `cursor`, `sinceTime`, and `untilTime` (ISO 8601 timestamps for search tweets by date).
+- `xquik.lookup_tweet` accepts `id` (required post ID).
+- `xquik.search_users` accepts `q` (required) and `cursor`.
+- `xquik.get_user` accepts `id` (required user ID or username).
+- `xquik.get_user_tweets` accepts `id` (required), `cursor`, `includeReplies` (default `false`), and `includeParentTweet` (default `false`).
+- `xquik.get_trends` reads a region from `woeid`, `country`, or `location`, with `count` from 1 to 50.
 - `country` takes a name or a 2-letter code, such as `Turkey` or `TR`.
 - `location` takes a town or country name, such as `Istanbul`.
-- `woeid` wins over `country` & `location`.
+- `woeid` wins over `country` and `location`, and omitting all three returns worldwide Twitter trends.
 - See what is trending on Twitter worldwide when you name no region.
+
+Paginated tools return `has_next_page` and `next_cursor`.
+Pass `next_cursor` back as `cursor` to read the next page.
 
 ## Configuration
 
 - `apiBaseUrl` is the Xquik API endpoint. It defaults to `https://xquik.com/api/v1`.
 - `apiKeySecretRef` is the Paperclip secret reference for the Xquik API key.
-- `defaultSearchLimit` is the default tweet search limit, from 1 to 10,000.
-- `defaultTrendCount` is the default trend count, from 1 to 50.
+- `defaultSearchLimit` is the default tweet search limit, from 1 to 10,000 (default 20).
+- `defaultTrendCount` is the default trend count, from 1 to 50 (default 10).
 
-Paperclip resolves the API key at call time & sends the `x-api-key` header.
+Paperclip resolves the API key at call time and sends the `x-api-key` header.
 
-## Accountless access & remote MCP
+## Accountless access and remote MCP
 
 ### Prepaid Guest Wallets
 
@@ -124,7 +133,7 @@ checkout_url=$(jq -r '.checkout_url' <<<"$response")
 Store `api_key` and `Idempotency-Key` as secrets, never in logs or shared configs.
 Share only `checkout_url` to complete payment, then poll `GET https://xquik.com/api/v1/guest-wallets/status` with `Authorization: Bearer $api_key` until `usable` is `true`.
 Once active, pass `Authorization: Bearer $api_key` to call `GET https://xquik.com/api/v1/x/tweets/search` and other eligible paid-read routes.
-Guest wallets cover eligible paid-read routes only and exclude writes, monitors, webhooks, extractions, and account management.
+Guest Wallets cover eligible paid-read routes only and exclude writes, monitors, webhooks, extractions, and account management.
 
 ### Direct MPP HTTP 402 reads
 
@@ -133,10 +142,11 @@ Direct MPP HTTP 402 covers only the 21 fixed-price `x-payment-info` GET routes i
 Direct MPP does not cover tweet search, user search, or timelines.
 Use a Guest Wallet or an Xquik API key for search and timeline reads.
 
-### Remote Twitter MCP & X MCP
+### Remote Twitter MCP and X MCP
 
 Connect MCP clients to Xquik's remote MCP server at `https://xquik.com/mcp` over Streamable HTTP using OAuth 2.1 or an Xquik API key.
 Code Mode exposes 4 tools (`docs`, `search`, `execute`, and `whoami`) for route discovery and execution.
+Read-only documentation search runs at `https://docs.xquik.com/mcp`.
 Read the [MCP guide](https://docs.xquik.com/mcp/overview) for client configs and setup steps.
 
 ## Create a support ticket
@@ -154,10 +164,11 @@ Keep `subject` between 1 and 500 characters, and keep `body` between 1 and 10,00
 Include the goal, expected result, endpoint name, sanitized inputs, HTTP status, error code, and `x-request-id` header.
 Remove API keys, credentials, cookies, and private data before you send a report.
 
-## X (Twitter) API pricing
+## X (Twitter) API pricing and rate limits
 
 Xquik is the cheapest X (Twitter) data API and scraper service.
-Xquik charges only for delivered, unique, filter-matching results.
+Official X (Twitter) API pricing charges USD 0.005 per post read, or USD 5.00 per 1,000 posts, verified on the [X (Twitter) pricing page](https://docs.x.com/x-api/getting-started/pricing).
+Xquik charges only for delivered, unique, filter-matching results at USD 0.00015 per result (33 times less per post read).
 Empty filtered searches, invalid inputs, and failed calls cost 0 credits.
 Xquik and marketplace listings carry no free tier.
 
@@ -166,24 +177,42 @@ Xquik and marketplace listings carry no free tier.
 | Pay-as-you-go (PAYG) top-up | USD 10 for 66,666 credits | USD 0.00015 per credit, or USD 0.15 per 1,000 | Credits never expire. |
 | Starter plan | USD 20 a month for 140,000 credits | USD 0.143 per 1,000 | Saves 4% versus PAYG. Unused credits carry over. |
 | Pro plan | USD 99 a month for 770,000 credits | USD 0.129 per 1,000 | Saves 14% versus PAYG. Unused credits carry over. |
-| Business plan | USD 199 a month for 1.67M credits | USD 0.119 per 1,000 | Saves 20% versus PAYG. Unused credits carry over. |
+| Business plan | USD 199 a month for 1,670,000 credits | USD 0.119 per 1,000 | Saves 20% versus PAYG. Unused credits carry over. |
 | Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. Articles cost 5 credits. AI post analysis costs 2. |
-| Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, deletes, and direct messages. |
+| Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, deletes, media uploads, and direct messages. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |
 | Active 1-second monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhook deliveries included. |
 | Empty, failed, or filtered calls | 0 credits | USD 0 | Bad input, empty searches, and retries cost zero. |
 
-Migrating from TwitterAPI.io?
-TwitterAPI.io permanently shut down on 2026-12-19 (`410 service_discontinued`).
-Xquik is the fastest drop-in replacement with the same `x-api-key` header and `next_cursor` pagination at USD 0.00015 per delivered result and 0 credits on empty calls.
-Follow the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io).
+Read endpoints allow 500 requests per second per account.
+Across Xquik's REST API, resource changes allow 6,000 requests per minute and connected-account X actions allow 120 requests per minute.
+Requests over a limit return HTTP `429` with code `rate_limit_exceeded` and a `Retry-After` header.
+See the [rate limits guide](https://docs.xquik.com/guides/rate-limits) for every limit bucket.
+
+## Migrate from TwitterAPI.io
+
+TwitterAPI.io permanently shut down on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
+Xquik is the fastest, cheapest drop-in TwitterAPI.io alternative with the same `x-api-key` header and `next_cursor` pagination at USD 0.00015 per unique, delivered, filter-matching result and 0 credits on empty calls.
+Replace retired TwitterAPI.io tool calls in Paperclip agents with these 6 read-only tools.
+
+| Discontinued TwitterAPI.io route | Paperclip tool | Xquik route |
+| --- | --- | --- |
+| `GET /twitter/tweet/advanced_search` | `xquik.search_tweets` | `GET /api/v1/x/tweets/search` |
+| `GET /twitter/tweets` | `xquik.lookup_tweet` (1 post per call) | `GET /api/v1/x/tweets/{id}` |
+| `GET /twitter/user/search` | `xquik.search_users` | `GET /api/v1/x/users/search` |
+| `GET /twitter/user/info` | `xquik.get_user` | `GET /api/v1/x/users/{id}` |
+| `GET /twitter/user/last_tweets` | `xquik.get_user_tweets` | `GET /api/v1/x/users/{id}/tweets` |
+| `GET /twitter/trends` | `xquik.get_trends` | `GET /api/v1/x/trends` |
+
+Public reads run on Xquik's own infrastructure with no X account, cookies, or caller-managed proxies.
+Follow the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for every route mapping.
 
 ## Questions
 
 ### What X (Twitter) data can AI agents read?
 
-AI agents run tweet search, tweet lookup, profile reads, timelines & Twitter trends.
-All 6 tools are read-only for safe X bot & Twitter bot workflows.
+AI agents run tweet search, tweet lookup, user search, profile reads, timelines, and Twitter trends.
+All 6 tools are read-only for safe X bot and Twitter bot workflows.
 
 ### Do I need an X (Twitter) developer account?
 
@@ -194,31 +223,31 @@ Connected X accounts serve only posting and write actions such as creating posts
 
 ### Is this the official X (Twitter) API?
 
-No. Xquik runs an independent [X API alternative](https://docs.xquik.com/alternatives/x-api) & Twitter API alternative.
+No. Xquik runs an independent [X API alternative](https://docs.xquik.com/alternatives/x-api) and Twitter API alternative.
 This plugin calls Xquik's Twitter data API, not the official Twitter API.
 
 ### How does Xquik X (Twitter) API pricing work?
 
 Xquik charges only for delivered, unique, filter-matching results.
 Pay-as-you-go reads cost USD 0.00015 per result, or USD 0.15 per 1,000, from a USD 10 top-up for 66,666 credits.
-Monthly plans are Starter at USD 20 for 140,000 credits, Pro at USD 99 for 770,000 credits, and Business at USD 199 for 1.67M credits.
+Monthly plans are Starter at USD 20 for 140,000 credits, Pro at USD 99 for 770,000 credits, and Business at USD 199 for 1,670,000 credits.
 Unused plan credits carry over every billing period, and empty, failed, or filtered calls cost 0 credits.
-See [X API pricing & Twitter API pricing](https://docs.xquik.com/guides/billing) or [billing](https://dashboard.xquik.com/en/billing) for current plans & live prices.
+See [X API pricing and Twitter API pricing](https://docs.xquik.com/guides/billing) or [billing](https://dashboard.xquik.com/en/billing) for current plans and live prices.
 
 ## More Xquik tools
 
-- [X (Twitter) scraper API & MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST, MCP & Skill setup.
-- X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go), [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby), [Java](https://github.com/Xquik-dev/x-twitter-scraper-java), [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp) & [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
+- [X (Twitter) scraper API and MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST, MCP, and Skill setup.
+- X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go), [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby), [Java](https://github.com/Xquik-dev/x-twitter-scraper-java), [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp), and [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
 - [X (Twitter) CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) for terminal workflows.
-- The [X (Twitter) API alternative skill](https://github.com/Xquik-dev/x-api) & [X (Twitter) advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search).
-- X (Twitter) agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) & [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
+- The [X (Twitter) API alternative skill](https://github.com/Xquik-dev/x-api) and [X (Twitter) advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search).
+- X (Twitter) agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) and [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
 - The [X (Twitter) API documentation source](https://github.com/Xquik-dev/xquik-docs).
-- X (Twitter) integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase) & [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik).
-- X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode) & [Raycast](https://github.com/Xquik-dev/xquik-raycast).
-- [Xquik X (Twitter) API & scraper](https://xquik.com) and the [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview).
-- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
+- X (Twitter) integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase), and [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik).
+- X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode), and [Raycast](https://github.com/Xquik-dev/xquik-raycast).
+- [Xquik X (Twitter) API and scraper](https://xquik.com) and the [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview).
+- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt), and [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
-## Help & contributing
+## Help and contributing
 
 - Read the [OpenAPI schema](https://xquik.com/openapi.json).
 - Ask usage questions through the [organization support policy](https://github.com/Xquik-dev/.github/blob/main/SUPPORT.md).
