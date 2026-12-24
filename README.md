@@ -8,7 +8,7 @@ This Paperclip Twitter plugin calls the [Xquik X (Twitter) data API](https://xqu
 Use this Paperclip tweet search plugin to give AI agents live X (Twitter) data.
 Its 6 read-only tools run Twitter search, tweet lookup, and Twitter user search.
 Agents also read Twitter profiles, a Twitter timeline, and Twitter trends for Twitter automation.
-Pay-as-you-go reads cost USD 0.00015 per result, or USD 0.15 per 1,000 results.
+Pay-as-you-go reads cost USD 0.00015 per result.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -19,7 +19,7 @@ Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
 
@@ -167,17 +167,17 @@ Remove API keys, credentials, cookies, and private data before you send a report
 ## X (Twitter) API pricing and rate limits
 
 Xquik is the cheapest X (Twitter) data API and scraper service.
-Official X (Twitter) API pricing charges USD 0.005 per post read, or USD 5.00 per 1,000 posts, verified on the [X (Twitter) pricing page](https://docs.x.com/x-api/getting-started/pricing).
+Official X (Twitter) API pricing charges USD 0.005 per post read, verified on the [X (Twitter) pricing page](https://docs.x.com/x-api/getting-started/pricing).
 Xquik charges only for delivered, unique, filter-matching results at USD 0.00015 per result (33 times less per post read).
 Empty filtered searches, invalid inputs, and failed calls cost 0 credits.
 Xquik and marketplace listings carry no free tier.
 
 | Plan or operation | Price or credit cost | Effective rate | Notes |
 | --- | --- | --- | --- |
-| Pay-as-you-go (PAYG) top-up | USD 10 for 66,666 credits | USD 0.00015 per credit, or USD 0.15 per 1,000 | Credits never expire. |
-| Starter plan | USD 20 a month for 140,000 credits | USD 0.143 per 1,000 | Saves 4% versus PAYG. Unused credits carry over. |
-| Pro plan | USD 99 a month for 770,000 credits | USD 0.129 per 1,000 | Saves 14% versus PAYG. Unused credits carry over. |
-| Business plan | USD 199 a month for 1,670,000 credits | USD 0.119 per 1,000 | Saves 20% versus PAYG. Unused credits carry over. |
+| Pay-as-you-go (PAYG) top-up | USD 10 for 66,666 credits | USD 0.00015 per credit | Credits never expire. |
+| Starter plan | USD 20 a month for 140,000 credits | USD 0.000143 per result | Saves 4% versus PAYG. Unused credits carry over. |
+| Pro plan | USD 99 a month for 770,000 credits | USD 0.000129 per result | Saves 14% versus PAYG. Unused credits carry over. |
+| Business plan | USD 199 a month for 1,670,000 credits | USD 0.00012 per result | Saves 20% versus PAYG. Unused credits carry over. |
 | Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. Articles cost 5 credits. AI post analysis costs 2. |
 | Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, deletes, media uploads, and direct messages. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |
@@ -229,7 +229,7 @@ This plugin calls Xquik's Twitter data API, not the official Twitter API.
 ### How does Xquik X (Twitter) API pricing work?
 
 Xquik charges only for delivered, unique, filter-matching results.
-Pay-as-you-go reads cost USD 0.00015 per result, or USD 0.15 per 1,000, from a USD 10 top-up for 66,666 credits.
+Pay-as-you-go reads cost USD 0.00015 per result from a USD 10 top-up for 66,666 credits.
 Monthly plans are Starter at USD 20 for 140,000 credits, Pro at USD 99 for 770,000 credits, and Business at USD 199 for 1,670,000 credits.
 Unused plan credits carry over every billing period, and empty, failed, or filtered calls cost 0 credits.
 See [X API pricing and Twitter API pricing](https://docs.xquik.com/guides/billing) or [billing](https://dashboard.xquik.com/en/billing) for current plans and live prices.
