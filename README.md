@@ -85,7 +85,7 @@ Checked on 2026-12-21. See each number with its date and source on [xquik.com/en
 | Read Twitter trends | `xquik.get_trends` | `GET /api/v1/x/trends` | Read X trends and Twitter trending topics by WOEID, country, or location. |
 
 This plugin does not export followers or publish posts.
-Use the [Xquik API](https://docs.xquik.com/api-reference/overview) and Twitter scraper API for follower exports, 1-second monitors, or connected-account posting.
+Use the [Xquik API](https://docs.xquik.com/api-reference/overview) and Twitter scraper API for follower exports, monitors that check every second, or connected-account posting.
 
 ## Tool parameters
 
@@ -178,11 +178,12 @@ Xquik and marketplace listings carry no free tier.
 | Starter plan | USD 20 a month for 140,000 credits | USD 0.143 per 1,000 | Saves 4% versus PAYG. Unused credits carry over. |
 | Pro plan | USD 99 a month for 770,000 credits | USD 0.129 per 1,000 | Saves 14% versus PAYG. Unused credits carry over. |
 | Business plan | USD 199 a month for 1,670,000 credits | USD 0.119 per 1,000 | Saves 20% versus PAYG. Unused credits carry over. |
-| Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. Articles cost 5 credits. AI post analysis costs 2. |
+| Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, and replies. Articles cost 5 credits. AI post analysis costs 2. |
+| Trends (`GET /api/v1/x/trends`) | 1 credit per request | USD 0.00015 PAYG | Up to 50 trends per request. |
 | Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, deletes, media uploads, and direct messages. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |
-| Active 1-second monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhook deliveries included. |
-| Empty, failed, or filtered calls | 0 credits | USD 0 | Bad input, empty searches, and retries cost zero. |
+| Active monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Checks every second. Stored events and signed webhook deliveries included. |
+| Empty, failed, or filtered calls | 0 credits | USD 0 | Bad input, empty searches, and failed requests cost zero. |
 
 Read endpoints allow 500 requests per second per account.
 Across Xquik's REST API, resource changes allow 6,000 requests per minute and connected-account X actions allow 120 requests per minute.
