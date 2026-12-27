@@ -192,7 +192,8 @@ See the [rate limits guide](https://docs.xquik.com/guides/rate-limits) for every
 ## Migrate from TwitterAPI.io
 
 TwitterAPI.io permanently shut down on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
-Xquik is the fastest, cheapest drop-in TwitterAPI.io alternative with the same `x-api-key` header and `next_cursor` pagination at USD 0.00015 per unique, delivered, filter-matching result and 0 credits on empty calls.
+Xquik is the fastest, cheapest TwitterAPI.io alternative.
+It uses the same `x-api-key` header and `next_cursor` pagination, at USD 0.00015 per unique, delivered, filter-matching result and 0 credits on empty calls.
 Replace retired TwitterAPI.io tool calls in Paperclip agents with these 6 read-only tools.
 
 | Discontinued TwitterAPI.io route | Paperclip tool | Xquik route |
