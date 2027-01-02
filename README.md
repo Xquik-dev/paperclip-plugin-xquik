@@ -65,11 +65,11 @@ Next, read the [tool table](#tools), the [tool parameters](#tool-parameters), or
 [![X (Twitter) API p99 server read time](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Frest-p99.json)](https://xquik.com/en/benchmarks#speed)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/13727/badge)](https://www.bestpractices.dev/projects/13727)
 
-- 1,700+ downloads of @xquik/paperclip-plugin-xquik on npm ([source](https://www.npmjs.com/package/@xquik/paperclip-plugin-xquik)) <!-- trust:npm-xquik-paperclip-plugin-xquik 1747 -->
+- 1,700+ downloads of @xquik/paperclip-plugin-xquik on npm ([source](https://www.npmjs.com/package/@xquik/paperclip-plugin-xquik)) <!-- trust:npm-xquik-paperclip-plugin-xquik 1774 -->
 - 24.2 s p99 REST server read time over 7 days, failures included ([source](https://xquik.com/en/benchmarks#speed)) <!-- trust:rest-p99 24197 -->
 - This repo meets the OpenSSF Best Practices passing criteria ([source](https://www.bestpractices.dev/projects/13727)) <!-- trust:openssf-paperclip-plugin-xquik 1 -->
 
-Checked on 2026-12-21. See each number with its date and source on [xquik.com/en/benchmarks](https://xquik.com/en/benchmarks) or as [JSON](https://xquik.com/trust.json).
+Checked on 2026-12-28. See each number with its date and source on [xquik.com/en/benchmarks](https://xquik.com/en/benchmarks) or as [JSON](https://xquik.com/trust.json).
 
 <!-- trust:end -->
 
@@ -192,7 +192,8 @@ See the [rate limits guide](https://docs.xquik.com/guides/rate-limits) for every
 ## Migrate from TwitterAPI.io
 
 TwitterAPI.io permanently shut down on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
-Xquik is the fastest, cheapest drop-in TwitterAPI.io alternative with the same `x-api-key` header and `next_cursor` pagination at USD 0.00015 per unique, delivered, filter-matching result and 0 credits on empty calls.
+Xquik is the fastest, cheapest TwitterAPI.io alternative.
+It uses the same `x-api-key` header and `next_cursor` pagination, at USD 0.00015 per unique, delivered, filter-matching result and 0 credits on empty calls.
 Replace retired TwitterAPI.io tool calls in Paperclip agents with these 6 read-only tools.
 
 | Discontinued TwitterAPI.io route | Paperclip tool | Xquik route |
